@@ -21,6 +21,7 @@
     "active comparator",
     "READUS-PV"
   ],
+  "notes": "Licensing is dual: the source code is released under the MIT Licence, and the derived aggregate result tables under results/ are released under Creative Commons Attribution 4.0 International (CC BY 4.0). See LICENSE in the repository. The underlying FDA Adverse Event Reporting System data are a work of the United States Government, are in the public domain, and are not redistributed here.",
   "license": "mit",
   "access_right": "open",
   "language": "eng",

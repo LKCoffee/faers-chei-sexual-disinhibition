@@ -4,8 +4,9 @@
 # per-caseid survivor (pid, fda, year, q). DEMO-only -> light. Faithful to arm.
 suppressMessages(library(data.table))
 
-# FAERS quarterly ZIPs (download free from FDA). Override with env var FAERS_RAW_DIR.
-FAERS_RAW <- Sys.getenv("FAERS_RAW_DIR", unset = file.path("data", "faers_raw"))
+# FAERS quarterly ZIPs (download free from FDA). Same variable as the main
+# pipeline: FAERS_DATA_ROOT.
+FAERS_RAW <- Sys.getenv("FAERS_DATA_ROOT", unset = file.path("data", "faers_raw"))
 OUT       <- Sys.getenv("FAERS_DEDUP_OUT", unset = file.path("results", "dedup_r.csv"))
 
 list_zips <- function() {

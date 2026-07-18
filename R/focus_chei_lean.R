@@ -54,13 +54,33 @@ set.seed(SEED)
 options(stringsAsFactors = FALSE)
 
 # ---- paths -----------------------------------------------------------------
-# Repo-relative by default; override with env vars to point at your own data tree.
-HERE        <- Sys.getenv("FAERS_R_DIR", unset = ".")
-MIGRATE_DIR <- Sys.getenv("FAERS_DATA_ROOT", unset = "data")
-FAERS_RAW   <- file.path(MIGRATE_DIR, "00_intake", "work", "faers_raw")
-PT_SCAN     <- file.path(MIGRATE_DIR, "02_analysis", "_audit", "meddra_pt_scan.json")
-RESULTS_DIR <- file.path(HERE, "results_lean")
+# Repo-relative by default; override with the environment variables below to
+# point at your own data tree. Run from the repository root.
+REPO_ROOT   <- Sys.getenv("FAERS_REPO_ROOT", unset = ".")
+
+# FAERS quarterly ZIP files. Not distributed here - download from the FDA.
+FAERS_RAW   <- Sys.getenv("FAERS_DATA_ROOT",
+                          unset = file.path(REPO_ROOT, "data", "faers_raw"))
+
+# Curated MedDRA Preferred Term reference; shipped with the repository.
+PT_SCAN     <- Sys.getenv("FAERS_PT_SCAN",
+                          unset = file.path(REPO_ROOT, "data", "reference",
+                                            "meddra_pt_scan.json"))
+
+RESULTS_DIR <- Sys.getenv("FAERS_RESULTS_DIR",
+                          unset = file.path(REPO_ROOT, "results", "R"))
 dir.create(RESULTS_DIR, showWarnings = FALSE, recursive = TRUE)
+
+if (!dir.exists(FAERS_RAW)) {
+  stop(sprintf(paste0("FAERS quarterly files not found at: %s\n",
+                      "Download them free of charge from the FDA and set ",
+                      "FAERS_DATA_ROOT to that directory:\n",
+                      "  https://fis.fda.gov/extensions/FPD-QDE-FAERS/FPD-QDE-FAERS.html"),
+               FAERS_RAW))
+}
+if (!file.exists(PT_SCAN)) {
+  stop(sprintf("MedDRA PT reference not found at: %s", PT_SCAN))
+}
 
 # ============================================================================
 # Endpoint definitions (uppercase exact match on REAC.pt) -- identical to arm

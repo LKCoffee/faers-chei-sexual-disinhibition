@@ -76,11 +76,28 @@ random.seed(SEED)
 _TRACEMALLOC_ON = False
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FOCUS_DIR = os.path.dirname(HERE)
-MIGRATE_DIR = os.path.dirname(FOCUS_DIR)
-FAERS_RAW = os.path.join(MIGRATE_DIR, "00_intake", "work", "faers_raw")
-PT_SCAN = os.path.join(MIGRATE_DIR, "02_analysis", "_audit", "meddra_pt_scan.json")
-RESULTS_DIR = os.path.join(HERE, "results_lean")
+REPO_ROOT = os.environ.get("FAERS_REPO_ROOT", os.path.dirname(HERE))
+
+# Directory holding the FAERS quarterly ZIP files. These are not distributed with
+# this repository; download them from the FDA and point FAERS_DATA_ROOT at them.
+FAERS_RAW = os.environ.get("FAERS_DATA_ROOT",
+                           os.path.join(REPO_ROOT, "data", "faers_raw"))
+
+# Curated MedDRA Preferred Term reference; shipped with the repository.
+PT_SCAN = os.environ.get("FAERS_PT_SCAN",
+                         os.path.join(REPO_ROOT, "data", "reference", "meddra_pt_scan.json"))
+
+RESULTS_DIR = os.environ.get("FAERS_RESULTS_DIR",
+                             os.path.join(REPO_ROOT, "results", "python"))
+
+if not os.path.isdir(FAERS_RAW):
+    sys.exit(
+        "FAERS quarterly files not found at: %s\n"
+        "Download them free of charge from the FDA and set FAERS_DATA_ROOT to that directory:\n"
+        "  https://fis.fda.gov/extensions/FPD-QDE-FAERS/FPD-QDE-FAERS.html" % FAERS_RAW
+    )
+if not os.path.isfile(PT_SCAN):
+    sys.exit("MedDRA PT reference not found at: %s" % PT_SCAN)
 
 # ==========================================================================
 # Endpoint PTs -- VERBATIM

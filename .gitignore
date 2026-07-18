@@ -19,7 +19,7 @@ results/parity_full_lean.json
 # --- Large or machine-specific intermediates ---
 dedup_r.csv
 dedup_py.csv
-*_dump.csv
+*_dump*.csv
 *.parquet
 *.feather
 *.rds

@@ -1,0 +1,12 @@
+# Normalise line endings on commit so that clones on Linux and macOS get LF,
+# regardless of the platform a contribution was authored on.
+* text=auto eol=lf
+
+# Binary / already-compressed formats must never be normalised.
+*.png binary
+*.pdf binary
+*.eps binary
+*.tiff binary
+*.zip binary
+*.docx binary
+*.xlsx binary

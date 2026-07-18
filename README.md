@@ -103,8 +103,15 @@ published numbers.
 > the `SRE` regex engine that caused the full-corpus run to fail five times out of five on this dataset.
 > The published results were produced on CPython 3.14.3, on which the pipeline completes cleanly.
 
-Python dependencies are standard library only for the verification scripts; the main pipeline additionally
-uses the scientific stack declared at the top of `python/focus_chei_lean.py`.
+**Dependencies.** The main Python pipeline and both parity scripts use the **standard library only**
+(`argparse, csv, json, math, os, re, sys, zipfile, collections, random`) — no installation step is needed
+to reproduce the analysis or to verify parity. Two peripheral scripts do need third-party packages:
+
+| Script | Requires |
+|---|---|
+| `verify/c2_exact_impl_a.py`, `verify/c2_exact_impl_b.py` | `scipy` |
+| `figures/flow_diagram.py` | `matplotlib` |
+| `R/focus_chei_lean.R`, `R/dedup_only.R` | `data.table`, `jsonlite` |
 
 ---
 
@@ -113,25 +120,35 @@ uses the scientific stack declared at the top of `python/focus_chei_lean.py`.
 Both pipelines read their input location from environment variables so that nothing is tied to one
 machine.
 
+Both pipelines read the same environment variable, so nothing is tied to one machine. Run them from the
+repository root.
+
 ```bash
-# 1. Point at your FAERS download and run the Python implementation
-export FAERS_DATA_ROOT=/path/to/faers        # contains the quarterly ZIPs
-python3 python/focus_chei_lean.py
+# 1. Point at your FAERS download (the directory holding the quarterly ZIPs)
+export FAERS_DATA_ROOT=/path/to/faers
 
-# 2. Run the R implementation independently
-export FAERS_RAW_DIR=/path/to/faers/faers_raw
-Rscript R/focus_chei_lean.R
+# 2. Run each implementation independently
+python3 python/focus_chei_lean.py     # writes results/python/
+Rscript  R/focus_chei_lean.R          # writes results/R/
 
-# 3. Compare the two, cell by cell
-python3 verify/parity_check.py
-python3 verify/parity_full_lean.py
+# 3. Compare the two
+python3 verify/parity_check.py        # every 2x2 cell, all_ror_tests.csv
+python3 verify/parity_full_lean.py    # adds statistics, FDR verdicts and a JSON report
 ```
 
-Step 3 runs **without** re-running the pipelines, because both result sets are committed under
-`results/`. Cloning this repository and running the parity check is therefore sufficient to confirm that
-the two implementations agree on every shared analysis.
+Both scripts fail immediately with an explanatory message if the FAERS directory or the MedDRA reference
+is missing, rather than producing empty output.
 
-Expect roughly 25–30 minutes and under 3 GB of memory for a full run of either implementation.
+Step 3 runs **without** re-running the pipelines, because both result sets are committed under
+`results/`. Cloning this repository and running the parity check is therefore enough to confirm the two
+implementations agree — see the scope note below for exactly what is compared.
+
+> **Note on re-running:** steps 1–2 overwrite the committed result files in place. If you want to compare
+> your own run against the distributed one, copy `results/` aside first, or point `FAERS_RESULTS_DIR` at a
+> different directory.
+
+Expect roughly 25–30 minutes per implementation. Peak memory differs between the two arms: the recorded
+full-run figures are **≈4.8 GB for the Python implementation and ≈2.8 GB for R**.
 
 ### Expected parity output — please read before interpreting it
 
@@ -164,15 +181,34 @@ flip because there is nothing to compare them against.
 | Exact (mid-p NCHG) confidence intervals | ✅ | ✅ |
 | **Co-report exclusion sensitivity (`SENS_noco`)** | — | ✅ |
 
-Every result reported in the main text rests on analyses present in **both** implementations. The
-byte-identical agreement claimed in the article refers to those shared analyses, which is what the
-`CELL mismatches: 0` and `STAT mismatches: 0` lines above verify.
+`verify/parity_check.py` reports the same asymmetry in its own words: it prints twelve
+`[KEY only R]` lines followed by `PARITY FAIL`, while also printing `CELL mismatch = 0`. Read those two
+lines together — the cell counts agree everywhere they can be compared; the failure flag is raised by the
+twelve rows that exist on one side only.
 
-### What "reproducible" means here
+Every result reported in the main text rests on analyses present in **both** implementations. The exact
+agreement between the two arms refers to those shared analyses, which is what the `CELL mismatch = 0` and
+`STAT mismatches: 0` lines verify.
 
-The pipeline was implemented **twice and independently**, in Python and in R, and the main results agree
-byte for byte. That establishes computational re-runnability. It does **not** establish causal
-identifiability, and it is not evidence about the underlying clinical question.
+### What "reproducible" means here — and the scope of the parity check
+
+The pipeline was implemented **twice and independently**, in Python and in R. On the file the parity
+scripts compare (`all_ror_tests.csv`, which carries every drug–cluster–window–stratum combination used in
+the article), **every 2×2 contingency-table cell matches exactly**, and every derived statistic matches to
+within 4×10⁻¹⁴ relative — i.e. floating-point representation noise, not numerical disagreement.
+
+Two honest qualifications:
+
+- **The parity scripts compare `all_ror_tests.csv`, not all eleven result files.** The remaining files are
+  derived views of the same counts, but they are not machine-compared here.
+- **`c1_exact_ci.csv` contains a genuine convention difference.** For the zero-cell Preferred Term
+  (compulsive sexual behaviour), the Python arm reports a Haldane-corrected point estimate while the R arm
+  reports `Inf`, and one Fisher bound differs by ~0.2%. This is why the article reports that PT as *not
+  estimable* rather than substituting either value — the disagreement is the reason for the editorial
+  decision, not a defect hidden by it.
+
+This establishes computational re-runnability. It does **not** establish causal identifiability, and it is
+not evidence about the underlying clinical question.
 
 ---
 

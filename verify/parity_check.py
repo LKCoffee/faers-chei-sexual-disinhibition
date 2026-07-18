@@ -2,9 +2,10 @@
 # parity_check.py - compares the Python and R result sets cell by cell (R = reference)
 # Run from the repository root:  python3 verify/parity_check.py
 import csv, sys, os
-HERE = os.path.dirname(os.path.abspath(__file__))
-PY = os.path.join(HERE, "python", "results_lean", "all_ror_tests.csv")
-R  = os.path.join(HERE, "R",      "results_lean", "all_ror_tests.csv")
+_ROOT = os.environ.get("FAERS_REPO_ROOT",
+                       os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PY = os.path.join(_ROOT, "results", "python", "all_ror_tests.csv")
+R  = os.path.join(_ROOT, "results", "R",      "all_ror_tests.csv")
 KEY  = ("comparator","exposure","vs","family","window","stratum")
 CELL = ("a","b","c","d")
 def load(p):
