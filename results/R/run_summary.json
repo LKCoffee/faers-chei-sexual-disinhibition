@@ -1,0 +1,179 @@
+{
+  "seed": 20260614,
+  "architecture": "lean: cohort detail (6 target drugs) + scalar whole-DB counters (Nwin/Ewin/NCwin); single streaming pass; no corpus-wide per-report table",
+  "R_version": "4.6.0",
+  "data_table": "1.18.4",
+  "n_zips": 47,
+  "zips": ["faers_ascii_2014q3.zip", "faers_ascii_2014q4.zip", "faers_ascii_2015q1.zip", "faers_ascii_2015q2.zip", "faers_ascii_2015q3.zip", "faers_ascii_2015q4.zip", "faers_ascii_2016q1.zip", "faers_ascii_2016q2.zip", "faers_ascii_2016q3.zip", "faers_ascii_2016q4.zip", "faers_ascii_2017q1.zip", "faers_ascii_2017q2.zip", "faers_ascii_2017q3.zip", "faers_ascii_2017q4.zip", "faers_ascii_2018q1.zip", "faers_ascii_2018q2.zip", "faers_ascii_2018q3.zip", "faers_ascii_2018q4.zip", "faers_ascii_2019Q1.zip", "faers_ascii_2019Q2.zip", "faers_ascii_2019Q3.zip", "faers_ascii_2019Q4.zip", "faers_ascii_2020Q1.zip", "faers_ascii_2020Q2.zip", "faers_ascii_2020Q3.zip", "faers_ascii_2020Q4.zip", "faers_ascii_2021Q1.zip", "faers_ascii_2021Q2.zip", "faers_ascii_2021Q3.zip", "faers_ascii_2021Q4.zip", "faers_ascii_2022q1.zip", "faers_ascii_2022q2.zip", "faers_ascii_2022Q3.zip", "faers_ascii_2022Q4.zip", "faers_ascii_2023q1.zip", "faers_ascii_2023q2.zip", "faers_ascii_2023Q3.zip", "faers_ascii_2023Q4.zip", "faers_ascii_2024q1.zip", "faers_ascii_2024q2.zip", "faers_ascii_2024q3.zip", "faers_ascii_2024Q4.zip", "faers_ascii_2025q1.zip", "faers_ascii_2025q2.zip", "faers_ascii_2025q3.zip", "faers_ascii_2025Q4.zip", "faers_ascii_2026q1.zip"],
+  "n_unique_reports": 15901334,
+  "n_cohort_reports": 788815,
+  "n_endpoint_pts": 17,
+  "sexual_cluster": ["HYPERSEXUALITY", "LIBIDO INCREASED", "COMPULSIVE SEXUAL BEHAVIOUR"],
+  "secondary_reward_impulse": ["GAMBLING DISORDER", "PATHOLOGICAL GAMBLING", "GAMBLING", "COMPULSIVE SHOPPING", "BINGE EATING", "HYPERPHAGIA", "IMPULSE-CONTROL DISORDER", "DISINHIBITION", "COMPULSIONS", "IMPULSIVE BEHAVIOUR", "KLEPTOMANIA", "PYROMANIA", "TRICHOTILLOMANIA", "DOPAMINE DYSREGULATION SYNDROME"],
+  "exposure_main": "donepezil",
+  "exposure_class": ["donepezil", "rivastigmine", "galantamine"],
+  "comparator": "memantine",
+  "windows": ["all", "pre_warning", "covid_excluded", "late"],
+  "families": ["sexual", "reward_impulse", "combined_all"],
+  "total_disproportionality_tests": 60,
+  "whole_db_counters": {
+    "Nwin": {
+      "all": 15901334,
+      "pre_warning": 6789024,
+      "covid_excluded": 12645920,
+      "late": 6103798
+    },
+    "Ewin_all": {
+      "sexual": 2880,
+      "reward_impulse": 12412,
+      "combined_all": 14174
+    },
+    "NCwin_all": {
+      "PNEUMONIA": 244285,
+      "RASH": 331226,
+      "HIP FRACTURE": 23036
+    }
+  },
+  "dedup_rule": "latest fda_dt per CASEID; tiebreak numeric max PRIMARYID",
+  "strata_definition": {
+    "age_bands": ["lt65", "65_74", "ge75"],
+    "sex_levels": ["M", "F"],
+    "design": "crossed age x sex (v1.3 Y7); long table; NOT in FDR"
+  },
+  "negative_controls": {
+    "event_pts": ["PNEUMONIA", "RASH", "HIP FRACTURE"],
+    "event_corpus_counts": {
+      "PNEUMONIA": 244285,
+      "RASH": 331226,
+      "HIP FRACTURE": 23036
+    },
+    "drug_aliases": ["metformin", "atorvastatin"],
+    "rows": [
+      {
+        "control_type": "event",
+        "control_target": "PNEUMONIA",
+        "exposure": "donepezil",
+        "vs": "memantine",
+        "a": 810,
+        "b": 31672,
+        "c": 452,
+        "d": 14986,
+        "ror": 0.8479,
+        "ci_lo": 0.7545,
+        "ci_hi": 0.9529
+      },
+      {
+        "control_type": "event",
+        "control_target": "RASH",
+        "exposure": "donepezil",
+        "vs": "memantine",
+        "a": 446,
+        "b": 32036,
+        "c": 257,
+        "d": 15181,
+        "ror": 0.8224,
+        "ci_lo": 0.7045,
+        "ci_hi": 0.96
+      },
+      {
+        "control_type": "event",
+        "control_target": "HIP FRACTURE",
+        "exposure": "donepezil",
+        "vs": "memantine",
+        "a": 195,
+        "b": 32287,
+        "c": 94,
+        "d": 15344,
+        "ror": 0.9859,
+        "ci_lo": 0.7702,
+        "ci_hi": 1.2619
+      },
+      {
+        "control_type": "drug",
+        "control_target": "metformin",
+        "exposure": "metformin",
+        "vs": "memantine",
+        "a": 55,
+        "b": 397785,
+        "c": 6,
+        "d": 19394,
+        "ror": 0.4469,
+        "ci_lo": 0.1924,
+        "ci_hi": 1.0381
+      },
+      {
+        "control_type": "drug",
+        "control_target": "atorvastatin",
+        "exposure": "atorvastatin",
+        "vs": "memantine",
+        "a": 70,
+        "b": 412416,
+        "c": 6,
+        "d": 17939,
+        "ror": 0.5075,
+        "ci_lo": 0.2204,
+        "ci_hi": 1.1683
+      }
+    ],
+    "note": "expected ROR ~ 1; in main FDR? NO. asserted against the real FAERS REAC corpus via NCwin counter (>0)."
+  },
+  "exposure_census": {
+    "donepezil": 32482,
+    "memantine": 21093,
+    "rivastigmine": 17362,
+    "galantamine": 3810,
+    "chei_class": 52632
+  },
+  "c1_decisive_gate_sexual_all": {
+    "comparator": "C1",
+    "exposure": "donepezil",
+    "vs": "memantine",
+    "family": "sexual",
+    "window": "all",
+    "stratum": "all",
+    "a": 65,
+    "b": 32417,
+    "c": 6,
+    "d": 15432,
+    "ror": 5.1572,
+    "ci_lo": 2.2342,
+    "ci_hi": 11.904,
+    "p": 0.0001,
+    "haldane": 0,
+    "in_fdr": 1,
+    "skipped": "",
+    "p_bh_fdr": 0.0004,
+    "significant_fdr05": 1
+  },
+  "c1_chei_class_gate_sexual_all": {
+    "comparator": "C1_CHEI",
+    "exposure": "chei_class",
+    "vs": "memantine",
+    "family": "sexual",
+    "window": "all",
+    "stratum": "all",
+    "a": 89,
+    "b": 52543,
+    "c": 4,
+    "d": 13166,
+    "ror": 5.5753,
+    "ci_lo": 2.0471,
+    "ci_hi": 15.1848,
+    "p": 0.0008,
+    "haldane": 0,
+    "in_fdr": 1,
+    "skipped": "",
+    "p_bh_fdr": 0.0017,
+    "significant_fdr05": 1
+  },
+  "memory": {
+    "gc_peak_mb_smoke": 2898.3,
+    "cohort_dt_object_size_mb_smoke": 159.49,
+    "n_reports_smoke": 15901334,
+    "n_cohort_smoke": 788815,
+    "full_corpus_n": 15901334,
+    "extrapolated_full_peak_gb": 2.83,
+    "method": "gc max-used (Mb) peak, linear extrapolation by report count (conservative; lean working set does not scale corpus-wide)"
+  },
+  "outputs": ["all_ror_tests.csv", "c1_chei_class_vs_memantine.csv", "c1_donepezil_vs_memantine.csv", "c1_exact_ci.csv", "c1_smallcell_sensitivity.csv", "c2_indication_restricted.csv", "c3_background.csv", "class_robustness.csv", "leave_one_pt_out.csv", "negative_controls.csv", "per_pt_raw_counts.csv", "run_summary.json", "strata_age_sex.csv"]
+}

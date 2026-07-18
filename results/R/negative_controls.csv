@@ -1,0 +1,6 @@
+﻿comparator,exposure,vs,family,window,stratum,a,b,c,d,ror,ci_lo,ci_hi,p,haldane,in_fdr,skipped,control_type,control_target
+NC_EVENT,donepezil,memantine,neg_event,all,all,810,31672,452,14986,0.8479,0.7545,0.9529,0.00559611676166118,0,0,"",event,PNEUMONIA
+NC_EVENT,donepezil,memantine,neg_event,all,all,446,32036,257,15181,0.8224,0.7045,0.96,0.0132220614813125,0,0,"",event,RASH
+NC_EVENT,donepezil,memantine,neg_event,all,all,195,32287,94,15344,0.9859,0.7702,1.2619,0.910009362096446,0,0,"",event,HIP FRACTURE
+NC_DRUG,metformin,memantine,sexual,all,all,55,397785,6,19394,0.4469,0.1924,1.0381,0.0610752497092378,0,0,"",drug,metformin
+NC_DRUG,atorvastatin,memantine,sexual,all,all,70,412416,6,17939,0.5075,0.2204,1.1683,0.110858654343814,0,0,"",drug,atorvastatin

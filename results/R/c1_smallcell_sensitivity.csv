@@ -1,0 +1,7 @@
+﻿exposure,vs,family,window,scenario,a,b,c,d,ror,wald_lo,wald_hi,fisher_midp_lo,fisher_midp_hi
+donepezil,memantine,sexual,all,c=0,65,32417,0,15438,62.3874,3.861,1008.0734,10.0951,Inf
+donepezil,memantine,sexual,all,observed,65,32417,6,15432,5.1572,2.2342,11.904,2.366,13.1409
+donepezil,memantine,sexual,all,c=2,65,32417,2,15436,15.4755,3.7889,63.2095,4.5282,94.096
+chei_class,memantine,sexual,all,c=0,89,52543,0,13170,44.868,2.7846,722.9419,7.3208,Inf
+chei_class,memantine,sexual,all,observed,89,52543,4,13166,5.5753,2.0471,15.1848,2.2428,17.8919
+chei_class,memantine,sexual,all,c=2,89,52543,2,13168,11.1523,2.746,45.2936,3.2929,67.4634

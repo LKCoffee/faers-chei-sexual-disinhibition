@@ -1,0 +1,393 @@
+{
+  "total_unique_pts": 23092,
+  "total_reac_rows": 60241579,
+  "current_terms": {
+    "reward": {
+      "GAMBLING DISORDER": 3641,
+      "PATHOLOGICAL GAMBLING": 254,
+      "GAMBLING": 922,
+      "HYPERSEXUALITY": 1390,
+      "LIBIDO INCREASED": 1544,
+      "COMPULSIVE SEXUAL BEHAVIOUR": 1067,
+      "COMPULSIVE SHOPPING": 2185,
+      "BINGE EATING": 948
+    },
+    "aggression": {
+      "AGGRESSION": 35290,
+      "HOSTILITY": 1421,
+      "HOMICIDAL IDEATION": 2043,
+      "VIOLENCE-RELATED SYMPTOM": 935
+    },
+    "impulse": {
+      "IMPULSE-CONTROL DISORDER": 1691,
+      "DISINHIBITION": 1377,
+      "COMPULSIONS": 476
+    }
+  },
+  "candidates": {
+    "IMPULSIVITY": 0,
+    "IMPULSIVE BEHAVIOUR": 2863,
+    "KLEPTOMANIA": 57,
+    "PYROMANIA": 42,
+    "PUNDING": 0,
+    "DOPAMINE DYSREGULATION SYNDROME": 371,
+    "HYPERPHAGIA": 3614,
+    "TRICHOTILLOMANIA": 574,
+    "FUGUE STATE": 0,
+    "COMPULSIVE BEHAVIOUR": 0,
+    "COMPULSION": 0,
+    "PHYSICAL ASSAULT": 1138,
+    "THREATENING BEHAVIOUR": 0,
+    "CONDUCT DISORDER": 119,
+    "ANTISOCIAL BEHAVIOUR": 753,
+    "VIOLENT BEHAVIOUR": 0,
+    "ANGER": 25796,
+    "IRRITABILITY": 48504,
+    "ABNORMAL BEHAVIOUR": 26567,
+    "INTENTIONAL SELF-INJURY": 18861,
+    "COMPULSIVE SEXUAL BEHAVIOR": 0
+  },
+  "fuzzy_by_stem": {
+    "VIOLEN": [
+      [
+        "VIOLENCE-RELATED SYMPTOM",
+        935
+      ],
+      [
+        "EXPOSURE TO VIOLENT EVENT",
+        19
+      ]
+    ],
+    "AGGRESS": [
+      [
+        "AGGRESSION",
+        35290
+      ],
+      [
+        "NON-HODGKIN'S LYMPHOMA UNSPECIFIED HISTOLOGY AGGRESSIVE",
+        32
+      ],
+      [
+        "NON-HODGKIN'S LYMPHOMA UNSPECIFIED HISTOLOGY AGGRESSIVE STAGE IV",
+        7
+      ],
+      [
+        "NON-HODGKIN'S LYMPHOMA UNSPECIFIED HISTOLOGY AGGRESSIVE STAGE II",
+        1
+      ],
+      [
+        "NON-HODGKIN'S LYMPHOMA UNSPECIFIED HISTOLOGY AGGRESSIVE REFRACTORY",
+        1
+      ]
+    ],
+    "HOSTIL": [
+      [
+        "HOSTILITY",
+        1421
+      ]
+    ],
+    "ANGER": [
+      [
+        "ANGER",
+        25796
+      ],
+      [
+        "LANGERHANS' CELL HISTIOCYTOSIS",
+        358
+      ],
+      [
+        "MALIGNANT NEOPLASM OF ISLETS OF LANGERHANS",
+        12
+      ],
+      [
+        "LANGERHANS CELL SARCOMA",
+        4
+      ],
+      [
+        "BENIGN NEOPLASM OF ISLETS OF LANGERHANS",
+        2
+      ],
+      [
+        "LACK OF DANGER AWARENESS",
+        2
+      ]
+    ],
+    "ASSAULT": [
+      [
+        "PHYSICAL ASSAULT",
+        1138
+      ]
+    ],
+    "HOMICID": [
+      [
+        "HOMICIDAL IDEATION",
+        2043
+      ],
+      [
+        "HOMICIDE",
+        1036
+      ],
+      [
+        "VICTIM OF HOMICIDE",
+        348
+      ]
+    ],
+    "COMPULS": [
+      [
+        "OBSESSIVE-COMPULSIVE DISORDER",
+        6902
+      ],
+      [
+        "COMPULSIVE SHOPPING",
+        2185
+      ],
+      [
+        "COMPULSIVE SEXUAL BEHAVIOUR",
+        1067
+      ],
+      [
+        "COMPULSIONS",
+        476
+      ],
+      [
+        "COMPULSIVE HOARDING",
+        445
+      ],
+      [
+        "OBSESSIVE-COMPULSIVE SYMPTOM",
+        395
+      ],
+      [
+        "OBSESSIVE-COMPULSIVE PERSONALITY DISORDER",
+        221
+      ],
+      [
+        "COMPULSIVE LIP BITING",
+        80
+      ],
+      [
+        "COMPULSIVE CHEEK BITING",
+        58
+      ],
+      [
+        "COMPULSIVE HANDWASHING",
+        28
+      ]
+    ],
+    "IMPULS": [
+      [
+        "IMPULSIVE BEHAVIOUR",
+        2863
+      ],
+      [
+        "IMPULSE-CONTROL DISORDER",
+        1691
+      ]
+    ],
+    "GAMBL": [
+      [
+        "GAMBLING DISORDER",
+        3641
+      ],
+      [
+        "GAMBLING",
+        922
+      ],
+      [
+        "PATHOLOGICAL GAMBLING",
+        254
+      ]
+    ],
+    "KLEPTO": [
+      [
+        "KLEPTOMANIA",
+        57
+      ]
+    ],
+    "PYROMAN": [
+      [
+        "PYROMANIA",
+        42
+      ]
+    ],
+    "PUNDING": [],
+    "DOPAMINE DYSREG": [
+      [
+        "DOPAMINE DYSREGULATION SYNDROME",
+        371
+      ]
+    ],
+    "HYPERSEX": [
+      [
+        "HYPERSEXUALITY",
+        1390
+      ]
+    ],
+    "LIBIDO": [
+      [
+        "LIBIDO DECREASED",
+        9839
+      ],
+      [
+        "LOSS OF LIBIDO",
+        8004
+      ],
+      [
+        "LIBIDO INCREASED",
+        1544
+      ],
+      [
+        "LIBIDO DISORDER",
+        1223
+      ]
+    ],
+    "BINGE": [
+      [
+        "BINGE EATING",
+        948
+      ],
+      [
+        "BINGE DRINKING",
+        100
+      ]
+    ],
+    "HYPERPHAG": [
+      [
+        "HYPERPHAGIA",
+        3614
+      ]
+    ],
+    "DISINHIB": [
+      [
+        "DISINHIBITION",
+        1377
+      ],
+      [
+        "DISINHIBITED SOCIAL ENGAGEMENT DISORDER OF CHILDHOOD",
+        10
+      ]
+    ],
+    "TRICHOTILL": [
+      [
+        "TRICHOTILLOMANIA",
+        574
+      ]
+    ],
+    "FUGUE": [
+      [
+        "DISSOCIATIVE FUGUE",
+        9
+      ]
+    ],
+    "SHOPPING": [
+      [
+        "COMPULSIVE SHOPPING",
+        2185
+      ]
+    ],
+    "CONDUCT": [
+      [
+        "CONDUCTION DISORDER",
+        1355
+      ],
+      [
+        "DEFECT CONDUCTION INTRAVENTRICULAR",
+        364
+      ],
+      [
+        "CONDUCTIVE DEAFNESS",
+        287
+      ],
+      [
+        "CONDUCT DISORDER",
+        119
+      ],
+      [
+        "NERVE CONDUCTION STUDIES ABNORMAL",
+        96
+      ],
+      [
+        "ATRIAL CONDUCTION TIME PROLONGATION",
+        36
+      ],
+      [
+        "ADJUSTMENT DISORDER WITH MIXED DISTURBANCE OF EMOTION AND CONDUCT",
+        19
+      ],
+      [
+        "ATRIOVENTRICULAR CONDUCTION TIME SHORTENED",
+        17
+      ],
+      [
+        "ADJUSTMENT DISORDER WITH DISTURBANCE OF CONDUCT",
+        17
+      ],
+      [
+        "NERVE CONDUCTION STUDIES",
+        8
+      ],
+      [
+        "INHERITED CARDIAC CONDUCTION DISORDER",
+        1
+      ]
+    ],
+    "ANTISOCIAL": [
+      [
+        "ANTISOCIAL BEHAVIOUR",
+        753
+      ],
+      [
+        "ANTISOCIAL PERSONALITY DISORDER",
+        99
+      ]
+    ],
+    "THREAT": [
+      [
+        "SUICIDE THREAT",
+        463
+      ],
+      [
+        "ABORTION THREATENED",
+        370
+      ],
+      [
+        "THREATENED LABOUR",
+        351
+      ],
+      [
+        "APPARENT LIFE THREATENING EVENT",
+        221
+      ],
+      [
+        "THREAT OF REDUNDANCY",
+        24
+      ],
+      [
+        "THREATENED UTERINE RUPTURE",
+        9
+      ]
+    ],
+    "IRRITAB": [
+      [
+        "IRRITABILITY",
+        48504
+      ],
+      [
+        "IRRITABLE BOWEL SYNDROME",
+        23401
+      ],
+      [
+        "INFANT IRRITABILITY",
+        102
+      ],
+      [
+        "UTERINE IRRITABILITY",
+        19
+      ],
+      [
+        "IRRITABILITY POSTVACCINAL",
+        9
+      ]
+    ]
+  }
+}

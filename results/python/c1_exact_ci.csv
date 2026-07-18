@@ -1,0 +1,9 @@
+﻿exposure,vs,level,family,window,a,b,c,d,or_point,wald_lo,wald_hi,fisher_midp_lo,fisher_midp_hi,fisher_exact_lo,fisher_exact_hi
+donepezil,memantine,cluster,sexual,all,65,32417,6,15432,5.1572,2.2342,11.904,2.366,13.1409,2.2448,14.5697
+donepezil,memantine,PT:HYPERSEXUALITY,sexual,all,40,32442,3,15435,6.3436,1.9622,20.5089,2.1933,25.8823,2.0198,32.0588
+donepezil,memantine,PT:LIBIDO INCREASED,sexual,all,27,32455,3,15435,4.2802,1.2983,14.111,1.4378,17.7666,1.3168,22.0484
+donepezil,memantine,PT:COMPULSIVE SEXUAL BEHAVIOUR,sexual,all,3,32479,0,15438,3.3273,0.1719,64.4194,0.2772,inf,0.1964,inf
+chei_class,memantine,cluster,sexual,all,89,52543,4,13166,5.5753,2.0471,15.1848,2.2428,17.8919,2.1022,20.9137
+chei_class,memantine,PT:HYPERSEXUALITY,sexual,all,55,52577,1,13169,13.7759,1.9062,99.5554,2.6987,280.1886,2.371,553.9279
+chei_class,memantine,PT:LIBIDO INCREASED,sexual,all,34,52598,3,13167,2.8371,0.8713,9.2386,0.9706,11.6494,0.892,14.4396
+chei_class,memantine,PT:COMPULSIVE SEXUAL BEHAVIOUR,sexual,all,5,52627,0,13170,2.7528,0.1522,49.7872,0.3049,inf,0.2293,inf

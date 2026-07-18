@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software or the derived result tables, please cite the article below."
+title: "Analysis code for: Cholinesterase inhibitors and sexual disinhibition in dementia — a FAERS disproportionality study"
+abstract: >-
+  Analysis code, independent dual-implementation verification scripts, and derived aggregate result
+  tables supporting a disproportionality analysis of the US FDA Adverse Event Reporting System (FAERS)
+  examining reporting of sexual disinhibition for cholinesterase inhibitors relative to memantine as a
+  within-class active comparator. The analysis is hypothesis-generating and does not address incidence,
+  risk, or causation.
+type: software
+authors:
+  - family-names: Sayion
+    given-names: Kaofei
+    orcid: "https://orcid.org/0009-0006-2270-9370"
+    affiliation: "Department of Family Medicine, Hualien Tzu Chi Medical Center, Hualien, Taiwan"
+keywords:
+  - pharmacovigilance
+  - disproportionality analysis
+  - cholinesterase inhibitors
+  - sexual disinhibition
+  - FAERS
+  - dementia
+license: MIT
+repository-code: "https://github.com/LKCoffee/faers-chei-sexual-disinhibition"
+preferred-citation:
+  type: article
+  title: "Cholinesterase inhibitors and sexual disinhibition in dementia: a FAERS disproportionality study"
+  authors:
+    - family-names: Sayion
+      given-names: Kaofei
+      orcid: "https://orcid.org/0009-0006-2270-9370"
+      affiliation: "Department of Family Medicine, Hualien Tzu Chi Medical Center, Hualien, Taiwan"
+  journal: "Naunyn-Schmiedeberg's Archives of Pharmacology"
+  year: 2026
+  doi: "10.1007/s00210-026-05748-1"

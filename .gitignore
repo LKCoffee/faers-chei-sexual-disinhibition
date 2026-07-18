@@ -1,0 +1,54 @@
+# --- Raw FAERS data: never commit. Download from the FDA instead. ---
+# Exclude everything under data/, then re-include the curated MedDRA PT
+# reference, which is a hard dependency of both pipelines.
+# (git cannot re-include a file whose parent directory is excluded, so the
+#  exclusion has to be written level by level.)
+data/*
+!data/reference/
+data/reference/*
+!data/reference/*.json
+
+faers_raw/
+*.zip
+ASCII/
+*.txt.gz
+
+# --- Output written by the verification scripts when they are run ---
+results/parity_full_lean.json
+
+# --- Large or machine-specific intermediates ---
+dedup_r.csv
+dedup_py.csv
+*_dump.csv
+*.parquet
+*.feather
+*.rds
+*.RData
+.Rhistory
+.Rproj.user/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.ipynb_checkpoints/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Working material that must not reach a public repository ---
+_backup*/
+_archive/
+_scratch/
+*.bak
+*~
+~$*
+draft*/
+manuscript*/

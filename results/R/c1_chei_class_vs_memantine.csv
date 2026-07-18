@@ -1,0 +1,13 @@
+﻿comparator,exposure,vs,family,window,stratum,a,b,c,d,ror,ci_lo,ci_hi,p,haldane,in_fdr,skipped,p_bh_fdr,significant_fdr05
+C1_CHEI,chei_class,memantine,sexual,all,all,89,52543,4,13166,5.5753,2.0471,15.1848,0.000775582575926549,0,1,"",0.00166196266269975,1
+C1_CHEI,chei_class,memantine,reward_impulse,all,all,125,52507,18,13152,1.7395,1.0609,2.8521,0.0282230548784803,0,1,"",0.0423345823177205,1
+C1_CHEI,chei_class,memantine,combined_all,all,all,208,52424,20,13150,2.6087,1.6481,4.1293,4.27257500157868e-05,0,1,"",0.000142419166719289,1
+C1_CHEI,chei_class,memantine,sexual,pre_warning,all,38,24688,3,6097,3.1282,0.9653,10.137,0.057283390187184,0,1,"",0.0763778535829119,0
+C1_CHEI,chei_class,memantine,reward_impulse,pre_warning,all,49,24677,8,6092,1.5121,0.7158,3.1944,0.278553905958568,0,1,"",0.303876988318437,0
+C1_CHEI,chei_class,memantine,combined_all,pre_warning,all,82,24644,9,6091,2.2519,1.1308,4.4843,0.0208969657056092,0,1,"",0.0322704785966663,1
+C1_CHEI,chei_class,memantine,sexual,covid_excluded,all,73,43597,3,10675,5.9582,1.8775,18.9075,0.0024523060048505,0,1,"",0.00474639871906549,1
+C1_CHEI,chei_class,memantine,reward_impulse,covid_excluded,all,100,43570,16,10662,1.5294,0.9019,2.5936,0.114849616140588,0,1,"",0.135117195459515,0
+C1_CHEI,chei_class,memantine,combined_all,covid_excluded,all,168,43502,17,10661,2.4219,1.47,3.9901,0.000516014252448684,0,1,"",0.00123843420587684,1
+C1_CHEI,chei_class,memantine,sexual,late,all,35,19630,0,4773,17.2649,1.0589,281.4947,0.0454838637173496,1,1,"",0.0634658563497902,0
+C1_CHEI,chei_class,memantine,reward_impulse,late,all,51,19614,8,4765,1.5487,0.7345,3.2656,0.250436809865253,0,1,"",0.278263122072503,0
+C1_CHEI,chei_class,memantine,combined_all,late,all,86,19579,8,4765,2.6163,1.2669,5.4027,0.0093381801171003,0,1,"",0.0160083087721719,1

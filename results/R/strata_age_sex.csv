@@ -1,0 +1,13 @@
+﻿comparator,exposure,vs,family,window,stratum,a,b,c,d,ror,ci_lo,ci_hi,p,haldane,in_fdr,skipped,p_bh_fdr,significant_fdr05
+C1,donepezil,memantine,sexual,all,age_lt65_sex_M,3,1391,0,872,4.3891,0.2264,85.0748,0.328095522202761,1,0,"",,0
+C1,donepezil,memantine,combined_all,all,age_lt65_sex_M,12,1382,1,871,7.563,0.9817,58.266,0.0521117050141447,0,0,"",,0
+C1,donepezil,memantine,sexual,all,age_lt65_sex_F,3,1939,2,1319,1.0204,0.1703,6.1149,0.982388492612329,0,0,"",,0
+C1,donepezil,memantine,combined_all,all,age_lt65_sex_F,7,1935,4,1317,1.1911,0.348,4.0769,0.78060106275717,0,0,"",,0
+C1,donepezil,memantine,sexual,all,age_65_74_sex_M,11,2428,1,1045,4.7343,0.6105,36.7171,0.136825538252467,0,0,"",,0
+C1,donepezil,memantine,combined_all,all,age_65_74_sex_M,19,2420,2,1044,4.0983,0.9529,17.6266,0.0580729006245103,0,0,"",,0
+C1,donepezil,memantine,sexual,all,age_65_74_sex_F,9,2584,0,991,7.289,0.4238,125.3522,0.171137498590855,1,0,"",,0
+C1,donepezil,memantine,combined_all,all,age_65_74_sex_F,12,2581,1,990,4.6029,0.5977,35.4453,0.142691629944568,0,0,"",,0
+C1,donepezil,memantine,sexual,all,age_ge75_sex_M,17,6416,1,2939,7.7873,1.0359,58.5421,0.0461310183520072,0,0,"",,0
+C1,donepezil,memantine,combined_all,all,age_ge75_sex_M,25,6408,6,2934,1.9078,0.7818,4.6554,0.155851103051521,0,0,"",,0
+C1,donepezil,memantine,sexual,all,age_ge75_sex_F,5,7432,0,3494,5.1718,0.2859,93.5561,0.265983312557178,1,0,"",,0
+C1,donepezil,memantine,combined_all,all,age_ge75_sex_F,9,7428,0,3494,8.9379,0.5201,153.608,0.131193289403068,1,0,"",,0

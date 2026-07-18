@@ -1,0 +1,4 @@
+﻿comparator,exposure,vs,family,window,stratum,a,b,c,d,ror,ci_lo,ci_hi,p,p_bh_fdr,significant_fdr05,haldane,in_fdr,skipped,left_out_pt
+C1,donepezil,memantine,sexual,all,all,30,32452,3,15435,4.7563,1.4513,15.5869,0.010023172016535575,,,0,1,,HYPERSEXUALITY
+C1,donepezil,memantine,sexual,all,all,43,32439,3,15435,6.82,2.1155,21.9862,0.0013062214627836304,,,0,1,,LIBIDO INCREASED
+C1,donepezil,memantine,sexual,all,all,62,32420,6,15432,4.9187,2.1273,11.3729,0.00019528496364488613,,,0,1,,COMPULSIVE SEXUAL BEHAVIOUR
