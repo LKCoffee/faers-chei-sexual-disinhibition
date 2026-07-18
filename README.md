@@ -4,7 +4,8 @@ Analysis code, verification scripts, and derived result tables for:
 
 > Sayion K. **Cholinesterase inhibitors and sexual disinhibition in dementia: a FAERS disproportionality study.** *Naunyn-Schmiedeberg's Archives of Pharmacology*. 2026. doi:[10.1007/s00210-026-05748-1](https://doi.org/10.1007/s00210-026-05748-1)
 
-Archived release: <!-- ZENODO_DOI_PLACEHOLDER --> _(Zenodo DOI to be inserted on release)_
+Archived at Zenodo: [10.5281/zenodo.21430585](https://doi.org/10.5281/zenodo.21430585)
+— this is the concept DOI and always resolves to the most recent version.
 
 ---
 
