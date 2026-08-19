@@ -1,7 +1,10 @@
 # Independent re-implementation B of the C2 mid-p exact CI,
 # written blind and cross-checked against the main pipeline and implementation A.
-from scipy.stats import nchypergeom_fisher
-from scipy.optimize import brentq
+try:
+    from scipy.stats import nchypergeom_fisher
+    from scipy.optimize import brentq
+except Exception as e:
+    print("SCIPY_MISSING:", repr(e)); raise SystemExit(2)
 
 a = 41
 b = 8467

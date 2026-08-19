@@ -1,5 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this software or the derived result tables, please cite the article below."
+message: >-
+  If you use this software or the derived result tables, please cite the article below
+  (preferred-citation). The source code is released under the MIT Licence; the derived
+  aggregate result tables under results/ are released under CC BY 4.0 (see LICENSE).
 title: "Analysis code for: Cholinesterase inhibitors and sexual disinhibition in dementia — a FAERS disproportionality study"
 abstract: >-
   Analysis code, independent dual-implementation verification scripts, and derived aggregate result
@@ -8,6 +11,18 @@ abstract: >-
   within-class active comparator. The analysis is hypothesis-generating and does not address incidence,
   risk, or causation.
 type: software
+version: 1.0.2
+date-released: 2026-08-19
+doi: 10.5281/zenodo.21430585
+url: "https://github.com/LKCoffee/faers-chei-sexual-disinhibition"
+repository-code: "https://github.com/LKCoffee/faers-chei-sexual-disinhibition"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.21430585
+    description: "Zenodo concept DOI (resolves to the latest archived version)"
+  - type: url
+    value: "https://github.com/LKCoffee/faers-chei-sexual-disinhibition"
+    description: "Source repository"
 authors:
   - family-names: Sayion
     given-names: Kaofei
@@ -22,7 +37,6 @@ keywords:
   - dementia
 license: MIT
 license-url: "https://github.com/LKCoffee/faers-chei-sexual-disinhibition/blob/main/LICENSE"
-repository-code: "https://github.com/LKCoffee/faers-chei-sexual-disinhibition"
 preferred-citation:
   type: article
   title: "Cholinesterase inhibitors and sexual disinhibition in dementia: a FAERS disproportionality study"
@@ -32,5 +46,14 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0006-2270-9370"
       affiliation: "Department of Family Medicine, Hualien Tzu Chi Medical Center, Hualien, Taiwan"
   journal: "Naunyn-Schmiedeberg's Archives of Pharmacology"
+  issn: "1432-1912"
   year: 2026
+  month: 8
+  date-published: 2026-08-17
   doi: "10.1007/s00210-026-05748-1"
+  url: "https://doi.org/10.1007/s00210-026-05748-1"
+  identifiers:
+    - type: other
+      value: "PMID:42604874"
+      description: "PubMed identifier"
+  notes: "Published online 17 August 2026 (Online First); volume, issue and pages not yet assigned."

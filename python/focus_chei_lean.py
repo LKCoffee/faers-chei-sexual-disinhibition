@@ -90,14 +90,20 @@ PT_SCAN = os.environ.get("FAERS_PT_SCAN",
 RESULTS_DIR = os.environ.get("FAERS_RESULTS_DIR",
                              os.path.join(REPO_ROOT, "results", "python"))
 
-if not os.path.isdir(FAERS_RAW):
-    sys.exit(
-        "FAERS quarterly files not found at: %s\n"
-        "Download them free of charge from the FDA and set FAERS_DATA_ROOT to that directory:\n"
-        "  https://fis.fda.gov/extensions/FPD-QDE-FAERS/FPD-QDE-FAERS.html" % FAERS_RAW
-    )
-if not os.path.isfile(PT_SCAN):
-    sys.exit("MedDRA PT reference not found at: %s" % PT_SCAN)
+def check_inputs():
+    """Fail immediately with an explanatory message if the FAERS download or the
+    MedDRA reference is missing. Called at the start of main() (v1.0.2: moved
+    here from module level so that verify/derive_tables.py can import the
+    estimator functions below without needing the raw data on disk; the
+    command-line behaviour is unchanged)."""
+    if not os.path.isdir(FAERS_RAW):
+        sys.exit(
+            "FAERS quarterly files not found at: %s\n"
+            "Download them free of charge from the FDA and set FAERS_DATA_ROOT to that directory:\n"
+            "  https://fis.fda.gov/extensions/FPD-QDE-FAERS/FPD-QDE-FAERS.html" % FAERS_RAW
+        )
+    if not os.path.isfile(PT_SCAN):
+        sys.exit("MedDRA PT reference not found at: %s" % PT_SCAN)
 
 # ==========================================================================
 # Endpoint PTs -- VERBATIM
@@ -1094,6 +1100,7 @@ def build_lean(zip_paths):
 # Main
 # ==========================================================================
 def main():
+    check_inputs()
     ap = argparse.ArgumentParser()
     ap.add_argument("--zips", type=int, default=0,
                     help="run only first N zips (0 = all)")

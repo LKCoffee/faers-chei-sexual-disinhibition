@@ -1,4 +1,8 @@
-# R dual-blind cross-check of gala/riva exact CI (functions VERBATIM from focus_chei_lean.R)
+# R dual-blind cross-check of the exact (mid-p NCHG) CIs that the Python arm writes to
+#   results/python/c1_exact_ci_classext_20260619.csv   (donepezil / chei_class / rivastigmine / galantamine, sexual, all-window)
+#   results/python/exact_ci_supplement.csv             (galantamine reward/impulse; donepezil C2 indication-restricted)
+# The estimator functions are VERBATIM from R/focus_chei_lean.R. Every row must print MATCH.
+# Run from the repository root:  Rscript verify/exact_ci_classext_crosscheck.R
 fisher_exact_ci <- function(a, b, c, d, alpha = 0.05) {
   m <- matrix(c(a, b, c, d), nrow = 2, byrow = TRUE)
   ft <- tryCatch(fisher.test(m, conf.level = 1 - alpha), error = function(e) NULL)
@@ -25,15 +29,21 @@ fisher_midp_ci <- function(a, b, c, d, alpha = 0.05) {
   list(lo = lo, hi = hi)
 }
 cells <- list(donepezil=c(65,32417,6,15432), chei_class=c(89,52543,4,13166),
-              rivastigmine=c(23,17339,5,19097), galantamine=c(8,3802,7,20551))
+              rivastigmine=c(23,17339,5,19097), galantamine=c(8,3802,7,20551),
+              # exact_ci_supplement.csv (v1.0.2): the two article-reported exact CIs
+              # that the pipelines' sexual-only exact-CI branch never wrote out
+              galantamine_reward_impulse=c(4,3806,43,20515),
+              donepezil_C2_indication=c(41,8467,1,3940))
 py <- list(donepezil=c(2.366,13.1409), chei_class=c(2.2428,17.8919),
-           rivastigmine=c(2.0238,14.9767), galantamine=c(2.1722,17.904))
-cat(sprintf("%-13s %4s %6s %3s %6s | %-20s | %-19s | %s\n","exposure","a","b","c","d","R_midp_CI","R_fisher_exact","vs Python midp"))
+           rivastigmine=c(2.0238,14.9767), galantamine=c(2.1722,17.904),
+           galantamine_reward_impulse=c(0.1531,1.2871),
+           donepezil_C2_indication=c(3.6919,390.361))
+cat(sprintf("%-27s %4s %6s %3s %6s | %-20s | %-19s | %s\n","exposure","a","b","c","d","R_midp_CI","R_fisher_exact","vs Python midp"))
 for (nm in names(cells)) {
   v<-cells[[nm]]; a<-v[1]; b<-v[2]; cc<-v[3]; d<-v[4]
   mp<-fisher_midp_ci(a,b,cc,d); fe<-fisher_exact_ci(a,b,cc,d)
   rlo<-round(mp$lo,4); rhi<-if(is.finite(mp$hi)) round(mp$hi,4) else Inf
   ok<-if(abs(rlo-py[[nm]][1])<0.001 && abs(rhi-py[[nm]][2])<0.001) "MATCH" else "**DIFF**"
-  cat(sprintf("%-13s %4d %6d %3d %6d | [%s, %s] | [%s, %s] | %s\n",
+  cat(sprintf("%-27s %4d %6d %3d %6d | [%s, %s] | [%s, %s] | %s\n",
       nm,a,b,cc,d,rlo,rhi,round(fe$lo,4),round(fe$hi,4),ok))
 }

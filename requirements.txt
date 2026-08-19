@@ -1,0 +1,14 @@
+# The analysis pipeline (python/focus_chei_lean.py, python/dedup_only.py) and the
+# comparison/derivation scripts (verify/compare_all_tables.py, verify/derive_tables.py,
+# verify/parity_check.py, verify/parity_full_lean.py) use the Python standard library
+# only. Nothing needs to be installed to reproduce the analysis or to run the checks.
+#
+# The two packages below are needed only by the peripheral scripts named next to
+# them. The pinned lower bounds are the versions present in the authoring
+# environment; any recent release should work.
+scipy>=1.15        # verify/c2_exact_impl_a.py, verify/c2_exact_impl_b.py
+matplotlib>=3.10   # figures/flow_diagram.py
+#
+# R side: R/focus_chei_lean.R and R/dedup_only.R need data.table (1.18.4 in the
+#   published run, recorded in results/R/run_summary.json) and jsonlite; R 4.6.0.
+#   verify/exact_ci_classext_crosscheck.R uses base R only.

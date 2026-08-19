@@ -1,6 +1,7 @@
 {
   "title": "Analysis code for: Cholinesterase inhibitors and sexual disinhibition in dementia — a FAERS disproportionality study",
   "upload_type": "software",
+  "version": "1.0.2",
   "description": "<p>Analysis code, independent dual-implementation verification scripts, and derived aggregate result tables supporting a disproportionality analysis of the US FDA Adverse Event Reporting System (FAERS), examining whether sexual disinhibition is reported disproportionately for cholinesterase inhibitors (donepezil, rivastigmine, galantamine) relative to memantine used as a within-class active comparator.</p><p>The pipeline is implemented twice and independently, in Python and in R, with main results agreeing cell for cell; both result sets are included so that the parity check can be reproduced without re-running either pipeline. Raw FAERS quarterly files are not redistributed and must be obtained from the FDA.</p><p><strong>Interpretive boundary:</strong> all estimates are reporting quantities. FAERS carries no exposure denominator, so nothing in this deposit estimates incidence, absolute risk, or causation. The analysis is hypothesis-generating and reporting follows the READUS-PV recommendations.</p>",
   "creators": [
     {
@@ -31,6 +32,12 @@
       "relation": "isSupplementTo",
       "resource_type": "publication-article",
       "scheme": "doi"
+    },
+    {
+      "identifier": "42604874",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-article",
+      "scheme": "pmid"
     }
   ]
 }

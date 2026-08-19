@@ -69,4 +69,4 @@ try:
     print("tiff OK")
 except Exception as e:
     print("tiff FAILED:", e)
-print("redrawn v5 OK (eps+tiff+label fix)")
+print("wrote %s.{png,pdf,eps%s}" % (_d, ",tiff" if _os.path.exists(_d + ".tiff") else ""))

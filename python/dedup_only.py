@@ -7,6 +7,7 @@ focus_chei_lean.py. No DRUG/REAC/INDI read."""
 import os, sys, csv
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import focus_chei_lean as F
+F.check_inputs()               # same explanatory exit as the pipeline if the data are absent
 
 best = {}                      # best[caseid] = (fda_int, pid_int, year, q, age, sex)
 zips = F.list_zips()
